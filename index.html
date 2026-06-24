@@ -1,0 +1,1902 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Práctica completiva digital | 2.º de secundaria | Biología / Ciencias Naturales</title>
+  <style>
+    :root {
+      --bg:#f3f7fb; --card:#ffffff; --ink:#172033; --muted:#62708a;
+      --line:#dbe4f0; --brand:#2563eb; --brand2:#0f9f8e; --ok:#138a52;
+      --warn:#b7791f; --bad:#b42318; --soft:#eaf2ff; --shadow:0 18px 42px rgba(15,35,80,.12);
+      --radius:22px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      color:var(--ink); background:
+        radial-gradient(circle at top left, rgba(37,99,235,.16), transparent 30rem),
+        radial-gradient(circle at top right, rgba(15,159,142,.15), transparent 28rem),
+        var(--bg);
+    }
+    button, input, select, textarea { font:inherit; }
+    button { border:0; cursor:pointer; }
+    .wrap { width:min(1120px, 100%); margin:auto; padding:18px; }
+    .hero {
+      margin:12px auto 18px; padding:22px; border-radius:28px; color:white; box-shadow:var(--shadow);
+      background:linear-gradient(135deg, #17337a, #2563eb 56%, #0f9f8e);
+      position:relative; overflow:hidden;
+    }
+    .hero::after {
+      content:""; position:absolute; inset:auto -80px -120px auto; width:260px; height:260px;
+      background:rgba(255,255,255,.13); border-radius:999px;
+    }
+    .hero-top { display:flex; gap:14px; justify-content:space-between; align-items:flex-start; position:relative; z-index:1; }
+    .eyebrow { margin:0 0 8px; text-transform:uppercase; letter-spacing:.08em; font-weight:800; font-size:12px; opacity:.9; }
+    h1 { margin:0; font-size:clamp(26px, 5vw, 42px); line-height:1.05; }
+    .subtitle { margin:9px 0 0; max-width:760px; font-size:16px; opacity:.95; }
+    .hero-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+    .pill {
+      display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:9px 12px;
+      background:rgba(255,255,255,.16); color:white; border:1px solid rgba(255,255,255,.28);
+      font-weight:750; text-decoration:none; white-space:nowrap;
+    }
+    .grid { display:grid; grid-template-columns:1fr; gap:16px; }
+    .card {
+      background:rgba(255,255,255,.92); border:1px solid rgba(219,228,240,.9); border-radius:var(--radius);
+      padding:18px; box-shadow:0 10px 28px rgba(15,35,80,.08); backdrop-filter:blur(6px);
+    }
+    .card h2, .card h3 { margin:0 0 10px; }
+    .muted { color:var(--muted); }
+    .notice {
+      padding:14px; border-radius:18px; background:#fff7ed; border:1px solid #fed7aa; color:#7c2d12;
+      font-weight:650;
+    }
+    .academic {
+      border:2px solid var(--bad); background:#fff7f6; color:#621b16; padding:16px; border-radius:18px;
+    }
+    .academic h3 { text-transform:uppercase; letter-spacing:.05em; color:var(--bad); }
+    .form-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+    .field { display:grid; gap:6px; }
+    label { font-weight:750; color:#26344d; }
+    input, select, textarea {
+      width:100%; border:1px solid #cdd8e8; background:white; color:var(--ink);
+      border-radius:14px; padding:13px 14px; min-height:48px;
+    }
+    textarea { resize:vertical; min-height:128px; line-height:1.45; }
+    input:focus, select:focus, textarea:focus { outline:3px solid rgba(37,99,235,.18); border-color:var(--brand); }
+    .btn-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .btn {
+      min-height:48px; padding:12px 16px; border-radius:15px; background:var(--brand); color:white;
+      font-weight:850; box-shadow:0 9px 18px rgba(37,99,235,.24);
+    }
+    .btn.secondary { background:#e9eef8; color:#18315f; box-shadow:none; }
+    .btn.good { background:var(--ok); }
+    .btn.warn { background:var(--warn); }
+    .btn.danger { background:var(--bad); }
+    .btn:disabled { opacity:.5; cursor:not-allowed; }
+    .screen[hidden] { display:none !important; }
+    .progress-shell { position:sticky; top:0; z-index:5; background:rgba(243,247,251,.88); backdrop-filter:blur(8px); padding:8px 0; }
+    .progress-box { display:grid; gap:7px; }
+    .bar { height:12px; background:#dce7f5; border-radius:999px; overflow:hidden; }
+    .bar span { display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--brand), var(--brand2)); transition:.25s; }
+    .module-nav { display:flex; gap:7px; overflow:auto; padding:8px 0 2px; scrollbar-width:thin; }
+    .nav-dot {
+      flex:0 0 auto; min-width:42px; height:42px; border-radius:13px; background:white; border:1px solid var(--line);
+      color:#344663; font-weight:850; box-shadow:0 4px 12px rgba(15,35,80,.05);
+    }
+    .nav-dot.active { background:var(--brand); color:white; }
+    .module-page { display:none; }
+    .module-page.active { display:block; animation:rise .25s ease-out; }
+    @keyframes rise { from { transform:translateY(8px); opacity:.45; } to { transform:none; opacity:1; } }
+    .module-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+    .tag { display:inline-flex; border-radius:999px; background:var(--soft); color:#17448c; padding:6px 10px; font-size:12px; font-weight:850; }
+    .sim {
+      border:1px solid #cfe0f8; background:linear-gradient(180deg, #f7fbff, #edf7ff); border-radius:18px;
+      padding:14px; margin:14px 0;
+    }
+    .sim-result { margin-top:10px; padding:12px; border-radius:15px; background:white; border:1px solid var(--line); font-weight:700; }
+    .slider-row { display:grid; gap:6px; margin:10px 0; }
+    input[type=range] { padding:0; min-height:30px; accent-color:var(--brand); }
+    .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:16px; background:white; margin:12px 0; }
+    table { width:100%; border-collapse:collapse; min-width:420px; }
+    th, td { padding:10px 11px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f0f5fc; color:#273955; }
+    .question { border:1px solid var(--line); border-radius:18px; background:white; padding:14px; margin:12px 0; }
+    .question-header { display:flex; gap:10px; justify-content:space-between; align-items:flex-start; }
+    .points { color:#17448c; font-weight:850; white-space:nowrap; }
+    .choices { display:grid; gap:8px; margin-top:10px; }
+    .choice { display:flex; gap:10px; align-items:flex-start; padding:11px; border:1px solid #d7e1ef; border-radius:14px; background:#fbfdff; }
+    .choice input { width:auto; min-height:auto; margin-top:3px; }
+    .meta { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; align-items:center; }
+    .badge { border-radius:999px; padding:5px 9px; font-size:12px; font-weight:850; background:#edf2f7; color:#334155; }
+    .badge.ok { background:#dcfce7; color:#166534; }
+    .badge.warn { background:#fef3c7; color:#92400e; }
+    .badge.bad { background:#fee2e2; color:#991b1b; }
+    .feedback { margin-top:8px; color:var(--muted); font-weight:650; }
+    .feedback.ok { color:var(--ok); }
+    .feedback.bad { color:var(--bad); }
+    .result-card {
+      background:linear-gradient(180deg, #ffffff, #f7fbff); border:2px solid #bdd7ff; border-radius:24px; padding:20px;
+      box-shadow:var(--shadow);
+    }
+    .score-big { font-size:clamp(34px, 9vw, 66px); margin:6px 0; font-weight:950; color:#17337a; letter-spacing:-.04em; }
+    .result-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin:14px 0; }
+    .metric { background:white; border:1px solid var(--line); border-radius:16px; padding:12px; }
+    .metric strong { display:block; font-size:20px; margin-top:3px; }
+    .teacher-panel { border:2px dashed #b8c6dc; }
+    .attempts { max-height:360px; overflow:auto; }
+    .small { font-size:12px; }
+    .toast {
+      position:fixed; left:50%; bottom:18px; transform:translateX(-50%); width:min(520px, calc(100% - 30px));
+      background:#111827; color:white; padding:13px 15px; border-radius:16px; box-shadow:var(--shadow);
+      z-index:50; display:none; font-weight:750;
+    }
+    .toast.show { display:block; }
+    .footer-note { text-align:center; color:var(--muted); padding:20px 0 30px; }
+    @media (max-width:760px) {
+      .wrap { padding:10px; }
+      .hero { border-radius:0 0 26px 26px; margin:-10px -10px 14px; padding:20px 14px; }
+      .hero-top, .form-grid, .result-grid { grid-template-columns:1fr; display:grid; }
+      .hero-actions { justify-content:flex-start; }
+      .card { padding:14px; border-radius:20px; }
+      .btn-row .btn { flex:1 1 100%; }
+      table { min-width:360px; }
+    }
+    @media print {
+      body { background:white; }
+      .hero, #practiceScreen, #startScreen, .btn-row, .progress-shell, .teacher-panel, .footer-note { display:none !important; }
+      #resultScreen { display:block !important; }
+      .result-card { box-shadow:none; border:1px solid #999; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">Plataforma de evaluación escolar</p>
+          <h1 id="pageTitle"></h1>
+          <p class="subtitle" id="pageSubtitle"></p>
+        </div>
+        <div class="hero-actions">
+          <button class="pill" id="teacherAccess" type="button">Acceso docente</button>
+          <button class="pill" id="saveBtn" type="button">Guardar avance</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="startScreen" class="screen grid">
+      <div class="card academic">
+        <h3>Advertencia académica</h3>
+        <p>Esta práctica completiva es una oportunidad de recuperación. Las respuestas deben ser personales, claras y relacionadas con lo trabajado en clase. No se validarán respuestas copiadas de internet, iguales a las de otros compañeros, generadas automáticamente sin comprensión o sin evidencias personales.</p>
+        <p>El estudiante debe poder explicar oralmente lo que entregó si el docente lo solicita.</p>
+      </div>
+
+      <div class="card">
+        <h2>Datos del estudiante</h2>
+        <p class="muted">Escribe tus datos como aparecen en la lista. La plataforma buscará tu nota original en una base interna editable por el docente.</p>
+        <div class="form-grid">
+          <div class="field"><label for="studentName">Nombre completo</label><input id="studentName" autocomplete="name" placeholder="Ejemplo: Ana Garcia"></div>
+          <div class="field"><label for="course">Curso</label><input id="course" readonly></div>
+          <div class="field"><label for="section">Sección</label><select id="section"><option value="">Selecciona</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+          <div class="field"><label for="listNumber">Número de lista</label><input id="listNumber" type="number" min="1" max="80" placeholder="Ejemplo: 5"></div>
+          <div class="field"><label for="manualOriginal">Nota original manual, solo si el docente lo indicó</label><input id="manualOriginal" type="number" min="0" max="50" placeholder="Opcional, de 0 a 50"></div>
+        </div>
+        <div id="studentLookup" class="notice" style="display:none; margin-top:12px;"></div>
+        <div class="btn-row" style="margin-top:14px;">
+          <button id="startBtn" class="btn good" type="button">Verificar e iniciar</button>
+          <button id="loadDraftBtn" class="btn secondary" type="button">Cargar avance guardado</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Cómo funciona</h2>
+        <p>La práctica tiene 10 módulos independientes, actividades autoevaluables, mini simulaciones ligeras y preguntas abiertas con control de palabras. Al final se calcula la puntuación de 0 a 100, su equivalencia al 50 %, y la nota completiva final.</p>
+        <p class="muted">Funciona como HTML estático para GitHub Pages. El envío automático real por correo requiere configurar un servicio externo; mientras tanto, el estudiante puede copiar, enviar por correo, descargar evidencia o tomar captura.</p>
+      </div>
+    </section>
+
+    <section id="practiceScreen" class="screen" hidden>
+      <div class="progress-shell">
+        <div class="card progress-box">
+          <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;">
+            <strong id="progressText">Progreso: 0 %</strong>
+            <span class="muted small" id="studentMini"></span>
+          </div>
+          <div class="bar"><span id="progressBar"></span></div>
+          <div class="module-nav" id="moduleNav"></div>
+        </div>
+      </div>
+      <div id="modules"></div>
+      <div class="card">
+        <div class="btn-row">
+          <button id="prevBtn" class="btn secondary" type="button">Anterior</button>
+          <button id="nextBtn" class="btn" type="button">Siguiente módulo</button>
+          <button id="finishBtn" class="btn good" type="button">Finalizar y ver resultado</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen" hidden>
+      <div class="result-card" id="resultCard"></div>
+      <div class="card">
+        <div class="btn-row">
+          <button id="copyResultBtn" class="btn" type="button">Copiar resultado</button>
+          <button id="emailResultBtn" class="btn good" type="button">Enviar por correo</button>
+          <button id="whatsappResultBtn" class="btn secondary" type="button">Enviar por WhatsApp</button>
+          <button id="txtResultBtn" class="btn secondary" type="button">Descargar reporte</button>
+          <button id="pngResultBtn" class="btn warn" type="button">Descargar captura PNG</button>
+          <button id="printBtn" class="btn secondary" type="button">Imprimir / guardar PDF</button>
+        </div>
+        <p class="muted small">Si el botón de correo no abre una aplicación de correo, copia el resultado o descarga la captura y envíala manualmente. En GitHub Pages no se puede mandar correos automáticos sin un servicio externo configurado.</p>
+      </div>
+    </section>
+
+    <section id="teacherPanel" class="screen card teacher-panel" hidden>
+      <h2>Modo docente</h2>
+      <p class="muted">Este panel muestra intentos guardados en este dispositivo. Para recibir intentos de todos los estudiantes desde GitHub, usa el botón de evidencia/correo o configura un servicio externo.</p>
+      <div class="btn-row">
+        <button id="exportCsvBtn" class="btn secondary" type="button">Exportar CSV</button>
+        <button id="copyAllBtn" class="btn secondary" type="button">Copiar resultados</button>
+        <button id="clearAttemptsBtn" class="btn danger" type="button">Borrar intentos locales</button>
+      </div>
+      <h3>Intentos</h3>
+      <div id="attemptsBox" class="attempts"></div>
+      <h3>Bloqueos locales por aprobación</h3>
+      <div id="locksBox"></div>
+    </section>
+
+    <p class="footer-note">Archivo HTML autocontenido. Base de estudiantes, correo y clave docente se editan dentro del código.</p>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRACTICA = {
+  "slug": "2do-biologia",
+  "file": "practica_completiva_github_2do_biologia.html",
+  "title": "Práctica completiva digital",
+  "subtitle": "2.º de secundaria | Biología / Ciencias Naturales",
+  "course": "2do",
+  "subject": "Biología / Ciencias Naturales",
+  "storage": "github-practica-2do-biologia-v1",
+  "teacherKey": "DOCENTE2026",
+  "teacherEmail": "TU_CORREO_AQUI@correo.com",
+  "emailEndpoint": "",
+  "whatsappNumber": "",
+  "passingGrade": 70,
+  "minWords": 25,
+  "maxWords": 150,
+  "students": [
+    {
+      "nombre": "Ana Garcia",
+      "curso": "2do",
+      "seccion": "A",
+      "numeroLista": 1,
+      "notaOriginal": 44,
+      "estado": "pendiente"
+    },
+    {
+      "nombre": "Carlos Perez",
+      "curso": "2do",
+      "seccion": "A",
+      "numeroLista": 2,
+      "notaOriginal": 48,
+      "estado": "necesita completivo"
+    },
+    {
+      "nombre": "Maria Santos",
+      "curso": "2do",
+      "seccion": "B",
+      "numeroLista": 3,
+      "notaOriginal": 72,
+      "estado": "aprobado"
+    }
+  ],
+  "modules": [
+    {
+      "id": "b1",
+      "title": "1. La célula como unidad de vida",
+      "intro": "Reconoce partes celulares y explica por qué la célula es la unidad básica de los seres vivos.",
+      "sim": {
+        "type": "info",
+        "title": "Mini simulación: toca una parte celular",
+        "label": "Parte de la célula",
+        "options": [
+          {
+            "label": "Membrana celular",
+            "result": "Actúa como límite selectivo: deja pasar algunas sustancias y ayuda a proteger la célula."
+          },
+          {
+            "label": "Citoplasma",
+            "result": "Es el medio interno donde se ubican estructuras celulares y ocurren muchas reacciones."
+          },
+          {
+            "label": "Núcleo",
+            "result": "Contiene ADN y dirige muchas actividades de la célula eucariota."
+          },
+          {
+            "label": "Cloroplasto",
+            "result": "En células vegetales permite captar luz para la fotosíntesis."
+          }
+        ]
+      },
+      "table": {
+        "headers": [
+          "Parte",
+          "Dato clave"
+        ],
+        "rows": [
+          [
+            "Membrana",
+            "Regula entrada y salida"
+          ],
+          [
+            "Citoplasma",
+            "Contiene estructuras y sustancias"
+          ],
+          [
+            "Núcleo",
+            "Guarda información hereditaria"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "type": "choice",
+          "id": "b1q1",
+          "prompt": "¿Qué estructura regula principalmente la entrada y salida de sustancias?",
+          "options": [
+            "Núcleo",
+            "Membrana celular",
+            "Vacuola",
+            "Pared celular"
+          ],
+          "answer": "Membrana celular",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "fill",
+          "id": "b1q2",
+          "prompt": "Completa: la información hereditaria se encuentra principalmente en el ________.",
+          "answers": [
+            "nucleo",
+            "núcleo"
+          ],
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "open",
+          "id": "b1q3",
+          "prompt": "Explica cómo se relacionan estructura y función en una célula. Usa al menos dos partes celulares.",
+          "keywords": [
+            "membrana",
+            "funcion",
+            "núcleo",
+            "citoplasma"
+          ],
+          "points": 4,
+          "feedback": ""
+        },
+        {
+          "type": "choice",
+          "id": "b1q4",
+          "prompt": "Todas las células tienen exactamente las mismas partes internas.",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "answer": "Falso",
+          "points": 2,
+          "feedback": ""
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "2. Célula animal, vegetal y procariota",
+      "intro": "Compara tipos celulares observando semejanzas y diferencias importantes.",
+      "sim": {
+        "type": "info",
+        "title": "Comparador celular",
+        "label": "Tipo celular",
+        "options": [
+          {
+            "label": "Animal",
+            "result": "Tiene membrana, citoplasma, núcleo y organelos; no posee pared celular ni cloroplastos."
+          },
+          {
+            "label": "Vegetal",
+            "result": "Tiene pared celular, cloroplastos y una vacuola grande; realiza fotosíntesis."
+          },
+          {
+            "label": "Procariota",
+            "result": "No tiene núcleo definido; su ADN se ubica en el citoplasma."
+          }
+        ]
+      },
+      "table": {
+        "headers": [
+          "Característica",
+          "Animal",
+          "Vegetal",
+          "Procariota"
+        ],
+        "rows": [
+          [
+            "Núcleo definido",
+            "Sí",
+            "Sí",
+            "No"
+          ],
+          [
+            "Pared celular",
+            "No",
+            "Sí",
+            "Generalmente sí"
+          ],
+          [
+            "Cloroplastos",
+            "No",
+            "Sí",
+            "No"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "type": "choice",
+          "id": "b2q1",
+          "prompt": "¿Qué tipo celular posee cloroplastos?",
+          "options": [
+            "Animal",
+            "Vegetal",
+            "Procariota",
+            "Ninguna"
+          ],
+          "answer": "Vegetal",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "select",
+          "id": "b2q2",
+          "prompt": "Selecciona el tipo celular sin núcleo definido.",
+          "options": [
+            "Animal",
+            "Vegetal",
+            "Procariota"
+          ],
+          "answer": "Procariota",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "open",
+          "id": "b2q3",
+          "prompt": "Compara una célula animal y una vegetal mencionando una semejanza y dos diferencias.",
+          "keywords": [
+            "animal",
+            "vegetal",
+            "pared",
+            "cloroplasto",
+            "núcleo"
+          ],
+          "points": 4,
+          "feedback": ""
+        },
+        {
+          "type": "choice",
+          "id": "b2q4",
+          "prompt": "Las células animales y vegetales son eucariotas.",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "answer": "Verdadero",
+          "points": 2,
+          "feedback": ""
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "3. Niveles de organización biológica",
+      "intro": "Ordena cómo se integran células, tejidos, órganos, sistemas y organismos.",
+      "sim": {
+        "type": "info",
+        "title": "Ruta de organización",
+        "label": "Nivel",
+        "options": [
+          {
+            "label": "Célula",
+            "result": "Unidad viva básica."
+          },
+          {
+            "label": "Tejido",
+            "result": "Grupo de células semejantes que realizan una función."
+          },
+          {
+            "label": "Órgano",
+            "result": "Estructura formada por tejidos que cumple una función específica."
+          },
+          {
+            "label": "Sistema",
+            "result": "Conjunto de órganos que trabajan coordinadamente."
+          }
+        ]
+      },
+      "table": {
+        "headers": [
+          "Nivel",
+          "Ejemplo"
+        ],
+        "rows": [
+          [
+            "Célula",
+            "Célula muscular"
+          ],
+          [
+            "Tejido",
+            "Tejido muscular"
+          ],
+          [
+            "Órgano",
+            "Corazón"
+          ],
+          [
+            "Sistema",
+            "Sistema circulatorio"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "type": "select",
+          "id": "b3q1",
+          "prompt": "Después de tejido, el nivel que sigue es:",
+          "options": [
+            "Célula",
+            "Órgano",
+            "Organismo",
+            "Molécula"
+          ],
+          "answer": "Órgano",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "choice",
+          "id": "b3q2",
+          "prompt": "¿Cuál ejemplo corresponde a un sistema?",
+          "options": [
+            "Neurona",
+            "Estómago",
+            "Sistema digestivo",
+            "Tejido epitelial"
+          ],
+          "answer": "Sistema digestivo",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "open",
+          "id": "b3q3",
+          "prompt": "Explica por qué un órgano depende de varios tejidos para funcionar correctamente.",
+          "keywords": [
+            "órgano",
+            "tejido",
+            "función",
+            "célula"
+          ],
+          "points": 4,
+          "feedback": ""
+        },
+        {
+          "type": "choice",
+          "id": "b3q4",
+          "prompt": "Un organismo puede estar formado por varios sistemas que trabajan juntos.",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "answer": "Verdadero",
+          "points": 2,
+          "feedback": ""
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "4. ADN, genes y herencia",
+      "intro": "Relaciona información genética con características heredadas.",
+      "sim": {
+        "type": "info",
+        "title": "Explora conceptos genéticos",
+        "label": "Concepto",
+        "options": [
+          {
+            "label": "ADN",
+            "result": "Molécula que contiene instrucciones hereditarias."
+          },
+          {
+            "label": "Gen",
+            "result": "Fragmento de ADN asociado con una característica o función."
+          },
+          {
+            "label": "Cromosoma",
+            "result": "Estructura que organiza ADN y proteínas dentro de la célula."
+          }
+        ]
+      },
+      "table": {
+        "headers": [
+          "Concepto",
+          "Relación"
+        ],
+        "rows": [
+          [
+            "ADN",
+            "Información hereditaria"
+          ],
+          [
+            "Gen",
+            "Segmento con instrucción"
+          ],
+          [
+            "Cromosoma",
+            "Empaqueta el ADN"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "type": "choice",
+          "id": "b4q1",
+          "prompt": "Un gen es:",
+          "options": [
+            "Un órgano",
+            "Un fragmento de ADN",
+            "Un alimento",
+            "Una vacuna"
+          ],
+          "answer": "Un fragmento de ADN",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "fill",
+          "id": "b4q2",
+          "prompt": "Completa: los cromosomas contienen ________ organizado.",
+          "answers": [
+            "adn",
+            "ADN"
+          ],
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "open",
+          "id": "b4q3",
+          "prompt": "Explica con tus palabras cómo se relacionan ADN, genes y características heredadas.",
+          "keywords": [
+            "adn",
+            "gen",
+            "herencia",
+            "característica"
+          ],
+          "points": 4,
+          "feedback": ""
+        },
+        {
+          "type": "choice",
+          "id": "b4q4",
+          "prompt": "La herencia biológica se relaciona con información transmitida de padres a hijos.",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "answer": "Verdadero",
+          "points": 2,
+          "feedback": ""
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "5. Reproducción celular y variabilidad",
+      "intro": "Distingue procesos de división celular y reconoce su importancia para la vida.",
+      "sim": {
+        "type": "info",
+        "title": "¿Qué proceso observas?",
+        "label": "Proceso",
+        "options": [
+          {
+            "label": "Mitosis",
+            "result": "Produce células con la misma información genética; ayuda al crecimiento y reparación."
+          },
+          {
+            "label": "Meiosis",
+            "result": "Produce células sexuales con la mitad de la información genética; aporta variabilidad."
+          }
+        ]
+      },
+      "table": {
+        "headers": [
+          "Proceso",
+          "Resultado"
+        ],
+        "rows": [
+          [
+            "Mitosis",
+            "Células semejantes para crecimiento"
+          ],
+          [
+            "Meiosis",
+            "Gametos y variabilidad genética"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "type": "choice",
+          "id": "b5q1",
+          "prompt": "La mitosis se relaciona principalmente con:",
+          "options": [
+            "Crecimiento y reparación",
+            "Digestión",
+            "Vacunación",
+            "Respiración"
+          ],
+          "answer": "Crecimiento y reparación",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "select",
+          "id": "b5q2",
+          "prompt": "El proceso que forma gametos es:",
+          "options": [
+            "Mitosis",
+            "Meiosis"
+          ],
+          "answer": "Meiosis",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "open",
+          "id": "b5q3",
+          "prompt": "Justifica por qué la meiosis es importante para la reproducción sexual y la variabilidad.",
+          "keywords": [
+            "meiosis",
+            "gametos",
+            "variabilidad",
+            "reproducción"
+          ],
+          "points": 4,
+          "feedback": ""
+        },
+        {
+          "type": "choice",
+          "id": "b5q4",
+          "prompt": "La mitosis y la meiosis producen exactamente el mismo tipo de células.",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "answer": "Falso",
+          "points": 2,
+          "feedback": ""
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "6. Alimentación saludable y nutrientes",
+      "intro": "Analiza decisiones alimentarias usando energía, nutrientes e inocuidad.",
+      "sim": {
+        "type": "info",
+        "title": "Arma una decisión saludable",
+        "label": "Situación",
+        "options": [
+          {
+            "label": "Desayuno con frutas, huevo y agua",
+            "result": "Aporta energía, proteínas, vitaminas y mejor hidratación."
+          },
+          {
+            "label": "Solo refresco y frituras",
+            "result": "Puede aportar exceso de azúcar, grasa y poca variedad de nutrientes."
+          },
+          {
+            "label": "Comida sin lavado de manos",
+            "result": "Aumenta riesgo de contaminación y enfermedades."
+          }
+        ]
+      },
+      "table": {
+        "headers": [
+          "Alimento",
+          "Aporte principal"
+        ],
+        "rows": [
+          [
+            "Habichuelas",
+            "Proteínas y minerales"
+          ],
+          [
+            "Frutas",
+            "Vitaminas y fibra"
+          ],
+          [
+            "Agua",
+            "Hidratación"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "type": "choice",
+          "id": "b6q1",
+          "prompt": "Una alimentación saludable debe ser:",
+          "options": [
+            "Variada y equilibrada",
+            "Siempre igual",
+            "Solo dulce",
+            "Sin agua"
+          ],
+          "answer": "Variada y equilibrada",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "select",
+          "id": "b6q2",
+          "prompt": "¿Qué práctica ayuda a prevenir contaminación?",
+          "options": [
+            "Comer rápido",
+            "Lavar manos y alimentos",
+            "No tapar comida"
+          ],
+          "answer": "Lavar manos y alimentos",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "open",
+          "id": "b6q3",
+          "prompt": "Propón una merienda saludable y explica por qué aporta energía y nutrientes.",
+          "keywords": [
+            "saludable",
+            "energía",
+            "nutriente",
+            "agua",
+            "fruta"
+          ],
+          "points": 4,
+          "feedback": ""
+        },
+        {
+          "type": "choice",
+          "id": "b6q4",
+          "prompt": "La inocuidad alimentaria incluye evitar contaminación de los alimentos.",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "answer": "Verdadero",
+          "points": 2,
+          "feedback": ""
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "title": "7. Sistemas del cuerpo y nutrición",
+      "intro": "Relaciona digestión, respiración y circulación con la obtención de energía.",
+      "sim": {
+        "type": "info",
+        "title": "Sistema en acción",
+        "label": "Sistema",
+        "options": [
+          {
+            "label": "Digestivo",
+            "result": "Transforma alimentos en nutrientes aprovechables."
+          },
+          {
+            "label": "Respiratorio",
+            "result": "Permite intercambio de oxígeno y dióxido de carbono."
+          },
+          {
+            "label": "Circulatorio",
+            "result": "Transporta nutrientes y gases por el cuerpo."
+          }
+        ]
+      },
+      "table": {
+        "headers": [
+          "Sistema",
+          "Función"
+        ],
+        "rows": [
+          [
+            "Digestivo",
+            "Obtiene nutrientes"
+          ],
+          [
+            "Respiratorio",
+            "Intercambia gases"
+          ],
+          [
+            "Circulatorio",
+            "Transporta sustancias"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "type": "choice",
+          "id": "b7q1",
+          "prompt": "¿Qué sistema transporta nutrientes hacia las células?",
+          "options": [
+            "Circulatorio",
+            "Reproductor",
+            "Óseo",
+            "Excretor"
+          ],
+          "answer": "Circulatorio",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "fill",
+          "id": "b7q2",
+          "prompt": "Completa: el sistema respiratorio permite obtener ________.",
+          "answers": [
+            "oxigeno",
+            "oxígeno"
+          ],
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "open",
+          "id": "b7q3",
+          "prompt": "Explica cómo trabajan juntos los sistemas digestivo, respiratorio y circulatorio después de comer.",
+          "keywords": [
+            "digestivo",
+            "respiratorio",
+            "circulatorio",
+            "nutrientes",
+            "oxígeno"
+          ],
+          "points": 4,
+          "feedback": ""
+        },
+        {
+          "type": "choice",
+          "id": "b7q4",
+          "prompt": "Los sistemas del cuerpo funcionan de manera aislada y no se relacionan.",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "answer": "Falso",
+          "points": 2,
+          "feedback": ""
+        }
+      ]
+    },
+    {
+      "id": "b8",
+      "title": "8. Pubertad, reproducción y decisiones responsables",
+      "intro": "Reconoce cambios corporales y la importancia de información confiable y respeto.",
+      "sim": {
+        "type": "info",
+        "title": "Situación corporal",
+        "label": "Caso",
+        "options": [
+          {
+            "label": "Cambios de voz y crecimiento",
+            "result": "Son cambios posibles durante la pubertad; no ocurren igual en todos."
+          },
+          {
+            "label": "Duda sobre salud reproductiva",
+            "result": "Conviene consultar fuentes confiables, familia o personal de salud."
+          },
+          {
+            "label": "Presión de otras personas",
+            "result": "Las decisiones deben respetar el cuerpo, el consentimiento y la seguridad."
+          }
+        ]
+      },
+      "table": {
+        "headers": [
+          "Idea",
+          "Enfoque"
+        ],
+        "rows": [
+          [
+            "Pubertad",
+            "Cambios físicos y emocionales"
+          ],
+          [
+            "Respeto",
+            "Cuidado propio y de otros"
+          ],
+          [
+            "Información",
+            "Fuentes confiables"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "type": "choice",
+          "id": "b8q1",
+          "prompt": "Durante la pubertad los cambios ocurren:",
+          "options": [
+            "Igual en todos",
+            "De forma variable",
+            "Solo en adultos",
+            "Sin relación corporal"
+          ],
+          "answer": "De forma variable",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "select",
+          "id": "b8q2",
+          "prompt": "Ante una duda seria de salud, lo mejor es:",
+          "options": [
+            "Buscar rumores",
+            "Consultar una fuente confiable",
+            "No preguntar nunca"
+          ],
+          "answer": "Consultar una fuente confiable",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "open",
+          "id": "b8q3",
+          "prompt": "Explica por qué la información confiable y el respeto son importantes al hablar de reproducción y pubertad.",
+          "keywords": [
+            "información",
+            "respeto",
+            "pubertad",
+            "reproducción"
+          ],
+          "points": 4,
+          "feedback": ""
+        },
+        {
+          "type": "choice",
+          "id": "b8q4",
+          "prompt": "El consentimiento y el cuidado son parte de decisiones responsables.",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "answer": "Verdadero",
+          "points": 2,
+          "feedback": ""
+        }
+      ]
+    },
+    {
+      "id": "b9",
+      "title": "9. Inmunidad y prevención",
+      "intro": "Distingue barreras, respuesta inmunitaria, vacunas y hábitos preventivos.",
+      "sim": {
+        "type": "info",
+        "title": "Defensa del cuerpo",
+        "label": "Elemento",
+        "options": [
+          {
+            "label": "Piel",
+            "result": "Funciona como barrera física externa."
+          },
+          {
+            "label": "Glóbulos blancos",
+            "result": "Participan en la defensa interna contra agentes extraños."
+          },
+          {
+            "label": "Vacuna",
+            "result": "Prepara al sistema inmunitario para reconocer un agente específico."
+          }
+        ]
+      },
+      "table": {
+        "headers": [
+          "Defensa",
+          "Tipo"
+        ],
+        "rows": [
+          [
+            "Piel",
+            "Barrera externa"
+          ],
+          [
+            "Fiebre",
+            "Respuesta del cuerpo"
+          ],
+          [
+            "Vacuna",
+            "Prevención específica"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "type": "choice",
+          "id": "b9q1",
+          "prompt": "Una vacuna ayuda principalmente a:",
+          "options": [
+            "Preparar defensas",
+            "Eliminar todos los riesgos",
+            "Reemplazar la higiene",
+            "Evitar comer"
+          ],
+          "answer": "Preparar defensas",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "select",
+          "id": "b9q2",
+          "prompt": "La piel es una:",
+          "options": [
+            "Barrera",
+            "Hormona",
+            "Célula sexual"
+          ],
+          "answer": "Barrera",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "open",
+          "id": "b9q3",
+          "prompt": "Analiza un caso de prevención: explica cómo higiene, vacunas y defensas ayudan a reducir enfermedades.",
+          "keywords": [
+            "higiene",
+            "vacuna",
+            "defensa",
+            "enfermedad"
+          ],
+          "points": 4,
+          "feedback": ""
+        },
+        {
+          "type": "choice",
+          "id": "b9q4",
+          "prompt": "La prevención combina hábitos personales y acciones de salud pública.",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "answer": "Verdadero",
+          "points": 2,
+          "feedback": ""
+        }
+      ]
+    },
+    {
+      "id": "b10",
+      "title": "10. Caso integrador: vida saludable",
+      "intro": "Integra célula, herencia, nutrición, reproducción e inmunidad en una situación cotidiana.",
+      "sim": {
+        "type": "info",
+        "title": "Elige una decisión",
+        "label": "Decisión",
+        "options": [
+          {
+            "label": "Dormir, hidratarse y alimentarse bien",
+            "result": "Favorece el funcionamiento general del organismo."
+          },
+          {
+            "label": "Copiar respuestas sin entender",
+            "result": "No demuestra aprendizaje y no ayuda a explicar la práctica."
+          },
+          {
+            "label": "Consultar dudas con el docente",
+            "result": "Ayuda a mejorar comprensión y tomar decisiones responsables."
+          }
+        ]
+      },
+      "table": {
+        "headers": [
+          "Tema",
+          "Relación con el caso"
+        ],
+        "rows": [
+          [
+            "Células",
+            "Funcionan mejor con nutrientes"
+          ],
+          [
+            "Herencia",
+            "Explica características"
+          ],
+          [
+            "Inmunidad",
+            "Ayuda a defender el cuerpo"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "type": "choice",
+          "id": "b10q1",
+          "prompt": "Una respuesta válida en ciencias debe basarse en:",
+          "options": [
+            "Ideas copiadas",
+            "Datos y explicación propia",
+            "Adivinanzas",
+            "Solo una palabra"
+          ],
+          "answer": "Datos y explicación propia",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "choice",
+          "id": "b10q2",
+          "prompt": "La salud del cuerpo depende de la relación entre varios sistemas y hábitos.",
+          "options": [
+            "Verdadero",
+            "Falso"
+          ],
+          "answer": "Verdadero",
+          "points": 2,
+          "feedback": ""
+        },
+        {
+          "type": "open",
+          "id": "b10q3",
+          "prompt": "Redacta una conclusión integrando al menos tres temas estudiados y una acción saludable concreta.",
+          "keywords": [
+            "célula",
+            "nutrición",
+            "inmunidad",
+            "herencia",
+            "salud"
+          ],
+          "points": 5,
+          "feedback": ""
+        },
+        {
+          "type": "select",
+          "id": "b10q4",
+          "prompt": "La evidencia final que debes conservar es:",
+          "options": [
+            "Captura o reporte del resultado",
+            "Una respuesta vacía",
+            "Solo el nombre"
+          ],
+          "answer": "Captura o reporte del resultado",
+          "points": 1,
+          "feedback": ""
+        }
+      ]
+    }
+  ]
+};
+  </script>
+  <script>
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+    const esc = (s="") => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+    const norm = (s="") => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+    const storageKey = PRACTICA.storage;
+    const attemptsKey = `${storageKey}:attempts`;
+    const locksKey = `${storageKey}:locks`;
+    const draftKey = `${storageKey}:draft`;
+    let currentModule = 0;
+    let currentStudent = null;
+    let lastResult = null;
+
+    function toast(message) {
+      const el = $("#toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function countWords(text) {
+      return (String(text).match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+(?:[-'][A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+)*/g) || []).length;
+    }
+
+    function getLocks() {
+      try { return JSON.parse(localStorage.getItem(locksKey) || "{}"); } catch { return {}; }
+    }
+    function setLocks(locks) { localStorage.setItem(locksKey, JSON.stringify(locks)); }
+    function getAttempts() {
+      try { return JSON.parse(localStorage.getItem(attemptsKey) || "[]"); } catch { return []; }
+    }
+    function setAttempts(items) { localStorage.setItem(attemptsKey, JSON.stringify(items)); }
+
+    function studentKey(data) {
+      return `${norm(data.name)}|${norm(data.course)}|${norm(data.section)}|${Number(data.listNumber || 0)}`;
+    }
+
+    function findStudent(data) {
+      return PRACTICA.students.find(s =>
+        norm(s.nombre) === norm(data.name) &&
+        norm(s.curso) === norm(data.course) &&
+        norm(s.seccion) === norm(data.section) &&
+        Number(s.numeroLista) === Number(data.listNumber)
+      );
+    }
+
+    function buildDataTable(tableData) {
+      if (!tableData) return "";
+      return `<div class="table-wrap"><table><thead><tr>${tableData.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${tableData.rows.map(row=>`<tr>${row.map(cell=>`<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+
+    function buildSimulation(sim, moduleId) {
+      if (!sim) return "";
+      if (sim.type === "info") {
+        return `<div class="sim" data-sim="info" data-module="${moduleId}">
+          <strong>${esc(sim.title)}</strong>
+          <div class="field" style="margin-top:10px;"><label>${esc(sim.label)}</label><select data-info-select>${sim.options.map((op,i)=>`<option value="${i}">${esc(op.label)}</option>`).join("")}</select></div>
+          <div class="sim-result" data-info-result>${esc(sim.options[0]?.result || "")}</div>
+        </div>`;
+      }
+      if (sim.type === "calc") {
+        return `<div class="sim" data-sim="calc" data-formula="${esc(sim.formula)}" data-module="${moduleId}">
+          <strong>${esc(sim.title)}</strong>
+          ${sim.controls.map(control=>`<div class="slider-row">
+            <label>${esc(control.label)}: <span data-value-for="${esc(control.id)}">${esc(control.value)}</span></label>
+            <input type="range" min="${esc(control.min)}" max="${esc(control.max)}" step="${esc(control.step)}" value="${esc(control.value)}" data-control="${esc(control.id)}">
+          </div>`).join("")}
+          <div class="sim-result" data-calc-result></div>
+        </div>`;
+      }
+      return "";
+    }
+
+    function buildQuestion(q, index) {
+      const id = q.id;
+      const header = `<div class="question-header"><strong>${index}. ${esc(q.prompt)}</strong><span class="points">${q.points} pts</span></div>`;
+      if (q.type === "choice") {
+        return `<div class="question" data-qid="${id}" data-type="${q.type}">${header}<div class="choices">${q.options.map(op=>`<label class="choice"><input type="radio" name="${id}" value="${esc(op)}"> <span>${esc(op)}</span></label>`).join("")}</div><div class="feedback" data-feedback></div></div>`;
+      }
+      if (q.type === "select") {
+        return `<div class="question" data-qid="${id}" data-type="${q.type}">${header}<select data-answer><option value="">Selecciona una opción</option>${q.options.map(op=>`<option>${esc(op)}</option>`).join("")}</select><div class="feedback" data-feedback></div></div>`;
+      }
+      if (q.type === "fill") {
+        return `<div class="question" data-qid="${id}" data-type="${q.type}">${header}<input data-answer type="text" placeholder="Escribe la palabra o idea solicitada"><div class="feedback" data-feedback></div></div>`;
+      }
+      if (q.type === "number") {
+        return `<div class="question" data-qid="${id}" data-type="${q.type}">${header}<div class="form-grid"><input data-answer type="number" step="any" placeholder="Respuesta numérica"><input value="${esc(q.unit)}" readonly></div><div class="feedback" data-feedback></div></div>`;
+      }
+      if (q.type === "open") {
+        return `<div class="question" data-qid="${id}" data-type="${q.type}">${header}<textarea data-answer placeholder="Responde con tus palabras. Mínimo ${PRACTICA.minWords} y máximo ${PRACTICA.maxWords} palabras."></textarea><div class="meta"><span class="badge" data-word-count>Palabras: 0 / ${PRACTICA.maxWords}</span><span class="badge warn" data-open-state>incompleta</span><span class="badge" data-open-score>Puntaje orientativo: 0/${q.points}</span></div><div class="feedback bad" data-feedback>Respuesta incompleta: escribe al menos ${PRACTICA.minWords} palabras.</div></div>`;
+      }
+      return "";
+    }
+
+    function buildModules() {
+      $("#moduleNav").innerHTML = PRACTICA.modules.map((m,i)=>`<button class="nav-dot" type="button" data-go="${i}" title="${esc(m.title)}">${i+1}</button>`).join("");
+      $("#modules").innerHTML = PRACTICA.modules.map((m,i)=>`<article class="card module-page" data-module-index="${i}">
+        <div class="module-head">
+          <div><span class="tag">Módulo ${i+1} de ${PRACTICA.modules.length}</span><h2>${esc(m.title)}</h2><p class="muted">${esc(m.intro)}</p></div>
+          <span class="tag">10 puntos</span>
+        </div>
+        ${buildSimulation(m.sim, m.id)}
+        ${buildDataTable(m.table)}
+        ${m.questions.map((q,qi)=>buildQuestion(q, qi+1)).join("")}
+      </article>`).join("");
+      $$("#moduleNav [data-go]").forEach(btn => btn.addEventListener("click", () => showModule(Number(btn.dataset.go))));
+      $$("#modules input, #modules select, #modules textarea").forEach(el => {
+        el.addEventListener("input", () => { updateOpenCounters(); updateProgress(); saveDraft(false); });
+        el.addEventListener("change", () => { updateSimulations(); updateOpenCounters(); updateProgress(); saveDraft(false); });
+      });
+      updateSimulations();
+    }
+
+    function showModule(index) {
+      currentModule = Math.max(0, Math.min(PRACTICA.modules.length - 1, index));
+      $$(".module-page").forEach((page,i)=>page.classList.toggle("active", i === currentModule));
+      $$("#moduleNav [data-go]").forEach((btn,i)=>btn.classList.toggle("active", i === currentModule));
+      $("#prevBtn").disabled = currentModule === 0;
+      $("#nextBtn").disabled = currentModule === PRACTICA.modules.length - 1;
+      $("#finishBtn").style.display = currentModule === PRACTICA.modules.length - 1 ? "inline-flex" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateSimulations() {
+      $$('[data-sim="info"]').forEach(box => {
+        const moduleId = box.dataset.module;
+        const sim = PRACTICA.modules.find(m=>m.id===moduleId).sim;
+        const idx = Number($("[data-info-select]", box).value || 0);
+        $("[data-info-result]", box).textContent = sim.options[idx]?.result || "";
+      });
+      $$('[data-sim="calc"]').forEach(box => {
+        const vals = {};
+        $$("[data-control]", box).forEach(input => {
+          vals[input.dataset.control] = Number(input.value);
+          const label = $(`[data-value-for="${CSS.escape(input.dataset.control)}"]`, box);
+          if (label) label.textContent = input.value;
+        });
+        const formula = box.dataset.formula;
+        let text = "";
+        if (formula === "speed") text = `Rapidez media: ${(vals.distance / vals.time).toFixed(2)} m/s. Si el tiempo baja con igual distancia, la rapidez sube.`;
+        if (formula === "density") {
+          const d = vals.mass / vals.volume;
+          text = `Densidad: ${d.toFixed(2)} g/mL. Frente al agua, ${d < 1 ? "tendería a flotar" : d === 1 ? "quedaría casi equilibrado" : "tendería a hundirse"}.`;
+        }
+        if (formula === "pressure") text = `Presión: ${(vals.force / vals.area).toFixed(2)} N/m². Menor área con igual fuerza produce mayor presión.`;
+        if (formula === "pendulum") text = `Período aproximado: ${(2 * Math.PI * Math.sqrt(vals.length / 9.8)).toFixed(2)} s. Mayor longitud produce oscilaciones más lentas.`;
+        if (formula === "gas") text = `Presión relativa estimada: ${(vals.temp / vals.volume).toFixed(2)}. Mayor temperatura o menor volumen aumenta los choques.`;
+        $("[data-calc-result]", box).textContent = text;
+      });
+    }
+
+    function getQuestionDef(qid) {
+      for (const mod of PRACTICA.modules) {
+        const found = mod.questions.find(q=>q.id === qid);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function valueForQuestion(q) {
+      if (q.type === "choice") return $(`input[name="${CSS.escape(q.id)}"]:checked`)?.value || "";
+      const box = $(`[data-qid="${CSS.escape(q.id)}"]`);
+      return $("[data-answer]", box)?.value || "";
+    }
+
+    function hasReason(text) {
+      return /\b(porque|ya que|debido|por eso|por lo tanto|esto permite|se relaciona)\b/i.test(text);
+    }
+
+    function evaluateOpen(q, value) {
+      const words = countWords(value);
+      const clean = norm(value);
+      const hits = (q.keywords || []).filter(k => clean.includes(norm(k))).length;
+      const ratio = q.keywords?.length ? hits / q.keywords.length : 0;
+      const validLength = words >= PRACTICA.minWords && words <= PRACTICA.maxWords;
+      let score = 0;
+      let state = "incompleta";
+      let feedback = `Respuesta incompleta: escribe al menos ${PRACTICA.minWords} palabras.`;
+      if (words > PRACTICA.maxWords) {
+        state = "demasiado extensa";
+        feedback = "Respuesta demasiado extensa: resume la explicación y conserva las ideas principales.";
+      } else if (validLength) {
+        state = "válida";
+        score = q.points * (0.45 + 0.35 * ratio + (hasReason(value) ? 0.20 : 0));
+        score = Math.min(q.points, Math.round(score * 100) / 100);
+        feedback = ratio >= .5 ? "Respuesta aceptable: usa conceptos del tema. Queda para revisión docente." : "Revisar: menciona más datos o conceptos del caso.";
+      }
+      return { score, words, state, feedback, hits };
+    }
+
+    function evaluateQuestion(q, paint=false) {
+      const value = valueForQuestion(q);
+      let correct = false, score = 0, feedback = "Pendiente";
+      if (q.type === "choice" || q.type === "select") {
+        correct = norm(value) === norm(q.answer);
+        score = correct ? q.points : 0;
+        feedback = !value ? "Pendiente de responder." : correct ? "Correcto." : "Revisa la respuesta.";
+      } else if (q.type === "fill") {
+        correct = (q.answers || []).some(a => norm(value).includes(norm(a)));
+        score = correct ? q.points : 0;
+        feedback = !value ? "Pendiente de responder." : correct ? "Correcto." : "Revisa el concepto escrito.";
+      } else if (q.type === "number") {
+        const n = Number(value);
+        correct = value !== "" && Math.abs(n - Number(q.answer)) <= Number(q.tolerance);
+        const near = value !== "" && Math.abs(n - Number(q.answer)) <= Math.max(Number(q.tolerance) * 3, Math.abs(Number(q.answer)) * .2);
+        score = correct ? q.points : near ? q.points / 2 : 0;
+        feedback = !value ? "Pendiente de responder." : correct ? "Correcto." : near ? "Cerca: revisa unidades o cálculo." : "Revisa el procedimiento.";
+      } else if (q.type === "open") {
+        const ev = evaluateOpen(q, value);
+        score = ev.score; feedback = ev.feedback; correct = ev.state === "válida";
+        if (paint) paintOpen(q, ev);
+        return { id:q.id, prompt:q.prompt, type:q.type, value, score, max:q.points, correct, feedback, open: ev };
+      }
+      if (paint) {
+        const box = $(`[data-qid="${CSS.escape(q.id)}"]`);
+        const fb = $("[data-feedback]", box);
+        if (fb) {
+          fb.textContent = feedback;
+          fb.className = `feedback ${correct ? "ok" : value ? "bad" : ""}`;
+        }
+      }
+      return { id:q.id, prompt:q.prompt, type:q.type, value, score, max:q.points, correct, feedback };
+    }
+
+    function paintOpen(q, ev) {
+      const box = $(`[data-qid="${CSS.escape(q.id)}"]`);
+      $("[data-word-count]", box).textContent = `Palabras: ${ev.words} / ${PRACTICA.maxWords}`;
+      const state = $("[data-open-state]", box);
+      state.textContent = ev.state;
+      state.className = `badge ${ev.state === "válida" ? "ok" : ev.state === "demasiado extensa" ? "bad" : "warn"}`;
+      $("[data-open-score]", box).textContent = `Puntaje orientativo: ${ev.score}/${q.points}`;
+      const fb = $("[data-feedback]", box);
+      fb.textContent = ev.feedback;
+      fb.className = `feedback ${ev.state === "válida" ? "ok" : "bad"}`;
+    }
+
+    function updateOpenCounters() {
+      PRACTICA.modules.flatMap(m=>m.questions).filter(q=>q.type==="open").forEach(q => {
+        evaluateQuestion(q, true);
+      });
+    }
+
+    function allQuestions() { return PRACTICA.modules.flatMap(m=>m.questions); }
+
+    function calculateResult(paint=false) {
+      const evaluations = allQuestions().map(q => evaluateQuestion(q, paint));
+      const rawScore = evaluations.reduce((sum, ev) => sum + ev.score, 0);
+      const practiceScore = Math.max(0, Math.min(100, Math.round(rawScore * 100) / 100));
+      const equivalent50 = Math.round(practiceScore * 0.5 * 100) / 100;
+      const original = Number(currentStudent?.notaOriginal || 0);
+      const finalGrade = Math.min(100, Math.round((original + equivalent50) * 100) / 100);
+      const status = finalGrade >= PRACTICA.passingGrade ? "aprobado" : "debe repetir";
+      return {
+        student: currentStudent,
+        evaluations,
+        practiceScore,
+        equivalent50,
+        original,
+        finalGrade,
+        status,
+        generatedAt: new Date().toLocaleString("es-DO"),
+      };
+    }
+
+    function validateBeforeFinish() {
+      const missing = [];
+      PRACTICA.modules.forEach((mod, mi) => mod.questions.forEach(q => {
+        const value = valueForQuestion(q);
+        if (!String(value).trim()) missing.push({ module:mi, label:q.prompt });
+        if (q.type === "open") {
+          const words = countWords(value);
+          if (words < PRACTICA.minWords || words > PRACTICA.maxWords) missing.push({ module:mi, label:`${q.prompt} (${words} palabras)` });
+        }
+      }));
+      return missing;
+    }
+
+    function collectDraftFields() {
+      const fields = {};
+      $$("input, select, textarea").forEach(el => {
+        if (!el.id && !el.name) return;
+        if (el.type === "radio") {
+          fields[`radio:${el.name}`] = $(`input[name="${CSS.escape(el.name)}"]:checked`)?.value || "";
+        } else if (el.type !== "button") {
+          fields[el.id || el.name] = el.value;
+        }
+      });
+      return fields;
+    }
+
+    function restoreDraftFields(fields={}) {
+      Object.entries(fields).forEach(([key, value]) => {
+        if (key.startsWith("radio:")) {
+          const el = $(`input[name="${CSS.escape(key.slice(6))}"][value="${CSS.escape(String(value))}"]`);
+          if (el) el.checked = true;
+        } else {
+          const el = document.getElementById(key);
+          if (el && el.type !== "button") el.value = value;
+        }
+      });
+      updateSimulations();
+      updateOpenCounters();
+      updateProgress();
+    }
+
+    function saveDraft(show=true) {
+      const draft = { fields: collectDraftFields(), currentModule, currentStudent, savedAt: new Date().toISOString() };
+      localStorage.setItem(draftKey, JSON.stringify(draft));
+      if (show) toast("Avance guardado en este navegador.");
+    }
+
+    function loadDraft() {
+      const draft = JSON.parse(localStorage.getItem(draftKey) || "null");
+      if (!draft) return toast("No hay avance guardado en este navegador.");
+      currentStudent = draft.currentStudent;
+      restoreDraftFields(draft.fields);
+      if (currentStudent) {
+        $("#startScreen").hidden = true;
+        $("#practiceScreen").hidden = false;
+        $("#studentMini").textContent = `${currentStudent.name} | ${currentStudent.course} ${currentStudent.section}`;
+        showModule(draft.currentModule || 0);
+      }
+      toast("Avance cargado.");
+    }
+
+    function updateProgress() {
+      const questions = allQuestions();
+      let answered = 0;
+      questions.forEach(q => {
+        const value = valueForQuestion(q);
+        if (q.type === "open") {
+          const words = countWords(value);
+          if (words >= PRACTICA.minWords && words <= PRACTICA.maxWords) answered++;
+        } else if (String(value).trim()) answered++;
+      });
+      const pct = Math.round(answered * 100 / questions.length);
+      $("#progressBar").style.width = `${pct}%`;
+      $("#progressText").textContent = `Progreso: ${pct} %`;
+    }
+
+    function startPractice() {
+      const data = {
+        name: $("#studentName").value.trim(),
+        course: PRACTICA.course,
+        section: $("#section").value.trim(),
+        listNumber: $("#listNumber").value.trim(),
+      };
+      if (!data.name || !data.section || !data.listNumber) return toast("Completa nombre, sección y número de lista.");
+      const found = findStudent(data);
+      const key = studentKey(data);
+      const locks = getLocks();
+      if (found && norm(found.estado) === "aprobado") {
+        $("#studentLookup").style.display = "block";
+        $("#studentLookup").innerHTML = "Ya apareces como aprobado en la base. No necesitas realizar esta práctica. Conserva o envía tu evidencia si el docente la solicita.";
+        return;
+      }
+      if (locks[key]?.status === "aprobado") {
+        $("#studentLookup").style.display = "block";
+        $("#studentLookup").innerHTML = "Ya completaste y aprobaste esta práctica desde este dispositivo. No necesitas realizarla nuevamente. Envía o conserva tu captura de resultado.";
+        return;
+      }
+      const manual = Number($("#manualOriginal").value || 0);
+      currentStudent = {
+        ...data,
+        key,
+        found: !!found,
+        notaOriginal: found ? Number(found.notaOriginal) : Math.max(0, Math.min(50, manual)),
+        estadoBase: found ? found.estado : "no encontrado en base",
+      };
+      $("#studentLookup").style.display = "block";
+      $("#studentLookup").innerHTML = found
+        ? `Estudiante encontrado. Nota original cargada: <strong>${currentStudent.notaOriginal}/50</strong>. Estado: ${esc(currentStudent.estadoBase)}.`
+        : `No se encontró en la base interna. Se usará nota original manual: <strong>${currentStudent.notaOriginal}/50</strong>. El docente debe revisar este caso.`;
+      $("#startScreen").hidden = true;
+      $("#practiceScreen").hidden = false;
+      $("#studentMini").textContent = `${currentStudent.name} | ${currentStudent.course} ${currentStudent.section} | Lista ${currentStudent.listNumber}`;
+      showModule(0);
+      saveDraft(false);
+    }
+
+    function finishPractice() {
+      const missing = validateBeforeFinish();
+      calculateResult(true);
+      if (missing.length) {
+        showModule(missing[0].module);
+        toast(`Hay ${missing.length} respuesta(s) pendiente(s) o fuera del rango de palabras.`);
+        return;
+      }
+      const result = calculateResult(true);
+      lastResult = result;
+      const attempts = getAttempts();
+      attempts.push({
+        key: currentStudent.key,
+        nombre: currentStudent.name,
+        curso: currentStudent.course,
+        seccion: currentStudent.section,
+        numeroLista: currentStudent.listNumber,
+        notaOriginal: result.original,
+        practica: result.practiceScore,
+        equivalente50: result.equivalent50,
+        notaFinal: result.finalGrade,
+        estado: result.status,
+        fecha: result.generatedAt,
+      });
+      setAttempts(attempts);
+      if (result.status === "aprobado") {
+        const locks = getLocks();
+        locks[currentStudent.key] = { status: "aprobado", date: result.generatedAt, name: currentStudent.name };
+        setLocks(locks);
+      }
+      renderResult(result);
+      $("#practiceScreen").hidden = true;
+      $("#resultScreen").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderResult(result) {
+      const statusClass = result.status === "aprobado" ? "ok" : "bad";
+      $("#resultCard").innerHTML = `
+        <span class="tag">Resultado final</span>
+        <h2>${esc(PRACTICA.title)}</h2>
+        <p class="muted">${esc(PRACTICA.subtitle)}</p>
+        <div class="score-big">${result.practiceScore}/100</div>
+        <p><strong>Has obtenido ${result.practiceScore}/100 puntos en esta práctica completiva.</strong></p>
+        <div class="result-grid">
+          <div class="metric">Estudiante<strong>${esc(result.student.name)}</strong></div>
+          <div class="metric">Curso y sección<strong>${esc(result.student.course)} ${esc(result.student.section)}</strong></div>
+          <div class="metric">Número de lista<strong>${esc(result.student.listNumber)}</strong></div>
+          <div class="metric">Nota original<strong>${result.original}/50</strong></div>
+          <div class="metric">Equivalencia al 50 %<strong>${result.equivalent50}/50</strong></div>
+          <div class="metric">Nota completiva final<strong>${result.finalGrade}/100</strong></div>
+          <div class="metric">Estado<strong><span class="badge ${statusClass}">${esc(result.status.toUpperCase())}</span></strong></div>
+          <div class="metric">Fecha y hora<strong>${esc(result.generatedAt)}</strong></div>
+        </div>
+        <p class="${result.status === "aprobado" ? "feedback ok" : "feedback bad"}">${result.status === "aprobado" ? "Resultado: práctica completiva aprobada. Conserva y envía la evidencia al docente." : "Resultado: debes repetir o reforzar la práctica. Revisa los contenidos y vuelve a intentarlo si el docente lo autoriza."}</p>
+        <p class="notice">Toma captura de esta pantalla o descarga la captura PNG/reporte y envíala al docente.</p>
+      `;
+    }
+
+    function reportText(result=lastResult) {
+      if (!result) return "";
+      return [
+        "RESULTADO DE PRÁCTICA COMPLETIVA",
+        PRACTICA.subtitle,
+        `Estudiante: ${result.student.name}`,
+        `Curso y sección: ${result.student.course} ${result.student.section}`,
+        `Número de lista: ${result.student.listNumber}`,
+        `Nota original: ${result.original}/50`,
+        `Puntuación práctica: ${result.practiceScore}/100`,
+        `Equivalencia al 50 %: ${result.equivalent50}/50`,
+        `Nota completiva final: ${result.finalGrade}/100`,
+        `Estado: ${result.status}`,
+        `Fecha y hora: ${result.generatedAt}`,
+        "",
+        "Nota: las respuestas abiertas tienen puntaje orientativo y pueden ser revisadas por el docente."
+      ].join("\n");
+    }
+
+    async function copyResult() {
+      if (!lastResult) return;
+      await navigator.clipboard.writeText(reportText());
+      toast("Resultado copiado.");
+    }
+
+    async function emailResult() {
+      if (!lastResult) return;
+      if (PRACTICA.emailEndpoint) {
+        try {
+          const response = await fetch(PRACTICA.emailEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              subject: `Resultado completivo - ${lastResult.student.name}`,
+              report: reportText(),
+              result: lastResult,
+              practice: PRACTICA.subtitle,
+            }),
+          });
+          if (!response.ok) throw new Error("El servicio no confirmó el envío.");
+          toast("Resultado enviado al servicio de correo configurado.");
+          return;
+        } catch (error) {
+          toast("No se pudo enviar automático. Se abrirá el correo manual.");
+        }
+      }
+      if (!PRACTICA.teacherEmail || PRACTICA.teacherEmail.includes("TU_CORREO")) {
+        toast("Edita teacherEmail dentro del HTML para activar el correo del profesor.");
+        return;
+      }
+      const subject = encodeURIComponent(`Resultado completivo - ${lastResult.student.name}`);
+      const body = encodeURIComponent(reportText() + "\n\nAdjunta la captura PNG o una captura de pantalla si el docente la solicita.");
+      location.href = `mailto:${encodeURIComponent(PRACTICA.teacherEmail)}?subject=${subject}&body=${body}`;
+    }
+
+    function whatsappResult() {
+      if (!lastResult) return;
+      const text = encodeURIComponent(reportText());
+      const base = PRACTICA.whatsappNumber ? `https://wa.me/${PRACTICA.whatsappNumber}?text=` : "https://wa.me/?text=";
+      open(base + text, "_blank");
+    }
+
+    function downloadText() {
+      if (!lastResult) return;
+      const blob = new Blob([reportText()], { type:"text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `resultado-${PRACTICA.slug}-${norm(lastResult.student.name).replace(/\s+/g,"-")}.txt`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function downloadCapture() {
+      const card = $("#resultCard");
+      if (!card || !lastResult) return;
+      const width = Math.min(1000, Math.max(720, card.scrollWidth + 40));
+      const height = Math.max(760, card.scrollHeight + 40);
+      const css = `<style>
+        body{margin:0;background:white;font-family:Arial,sans-serif;color:#172033}
+        .result-card{background:#f7fbff;border:2px solid #bdd7ff;border-radius:24px;padding:24px;width:${width-48}px}
+        .tag,.badge{display:inline-block;border-radius:999px;padding:5px 9px;font-weight:bold;background:#eaf2ff;color:#17448c}
+        .badge.ok{background:#dcfce7;color:#166534}.badge.bad{background:#fee2e2;color:#991b1b}
+        .score-big{font-size:56px;font-weight:900;color:#17337a}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .metric{background:white;border:1px solid #dbe4f0;border-radius:14px;padding:11px}.metric strong{display:block;font-size:18px}
+        .notice{padding:12px;border-radius:14px;background:#fff7ed;color:#7c2d12}.muted{color:#62708a}.feedback.ok{color:#138a52}.feedback.bad{color:#b42318}
+      </style>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="padding:20px;background:white;">${css}${card.outerHTML}</div></foreignObject></svg>`;
+      const img = new Image();
+      const url = URL.createObjectURL(new Blob([svg], { type:"image/svg+xml;charset=utf-8" }));
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "white"; ctx.fillRect(0,0,width,height); ctx.drawImage(img,0,0);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = `captura-${PRACTICA.slug}-${norm(lastResult.student.name).replace(/\s+/g,"-")}.png`;
+        a.click();
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); toast("No se pudo generar PNG. Usa captura de pantalla del celular."); };
+      img.src = url;
+    }
+
+    function renderTeacherPanel() {
+      const attempts = getAttempts();
+      $("#attemptsBox").innerHTML = attempts.length ? buildDataTable({
+        headers:["Fecha","Nombre","Curso","Lista","Práctica","Final","Estado"],
+        rows:attempts.map(a=>[a.fecha,a.nombre,`${a.curso} ${a.seccion}`,a.numeroLista,a.practica,a.notaFinal,a.estado])
+      }) : `<p class="muted">No hay intentos guardados en este dispositivo.</p>`;
+      const locks = getLocks();
+      const lockRows = Object.entries(locks);
+      $("#locksBox").innerHTML = lockRows.length ? lockRows.map(([key,val])=>`<div class="notice" style="margin:8px 0;"><strong>${esc(val.name || key)}</strong><br><span class="small">${esc(key)} | ${esc(val.date || "")}</span><br><button class="btn secondary" type="button" data-unlock="${esc(key)}">Desbloquear</button></div>`).join("") : `<p class="muted">No hay bloqueos locales.</p>`;
+      $$("[data-unlock]").forEach(btn => btn.onclick = () => {
+        const locks = getLocks(); delete locks[btn.dataset.unlock]; setLocks(locks); renderTeacherPanel(); toast("Estudiante desbloqueado en este dispositivo.");
+      });
+    }
+
+    function exportCsv() {
+      const attempts = getAttempts();
+      const header = ["fecha","nombre","curso","seccion","numeroLista","notaOriginal","practica","equivalente50","notaFinal","estado"];
+      const csv = [header.join(",")].concat(attempts.map(a=>header.map(h=>`"${String(a[h] ?? "").replace(/"/g,'""')}"`).join(","))).join("\n");
+      const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `resultados-${PRACTICA.slug}.csv`; a.click(); URL.revokeObjectURL(a.href);
+    }
+
+    async function copyAllAttempts() {
+      const attempts = getAttempts();
+      await navigator.clipboard.writeText(JSON.stringify(attempts, null, 2));
+      toast("Resultados locales copiados.");
+    }
+
+    function init() {
+      $("#pageTitle").textContent = PRACTICA.title;
+      $("#pageSubtitle").textContent = PRACTICA.subtitle;
+      $("#course").value = PRACTICA.course;
+      buildModules();
+      showModule(0);
+      updateOpenCounters();
+      updateProgress();
+      $("#startBtn").onclick = startPractice;
+      $("#loadDraftBtn").onclick = loadDraft;
+      $("#saveBtn").onclick = () => saveDraft(true);
+      $("#prevBtn").onclick = () => showModule(currentModule - 1);
+      $("#nextBtn").onclick = () => showModule(currentModule + 1);
+      $("#finishBtn").onclick = finishPractice;
+      $("#copyResultBtn").onclick = copyResult;
+      $("#emailResultBtn").onclick = emailResult;
+      $("#whatsappResultBtn").onclick = whatsappResult;
+      $("#txtResultBtn").onclick = downloadText;
+      $("#pngResultBtn").onclick = downloadCapture;
+      $("#printBtn").onclick = () => print();
+      $("#teacherAccess").onclick = () => {
+        const pass = prompt("Clave docente");
+        if (pass !== PRACTICA.teacherKey) return toast("Clave incorrecta.");
+        $("#teacherPanel").hidden = false;
+        renderTeacherPanel();
+        $("#teacherPanel").scrollIntoView({behavior:"smooth"});
+      };
+      $("#exportCsvBtn").onclick = exportCsv;
+      $("#copyAllBtn").onclick = copyAllAttempts;
+      $("#clearAttemptsBtn").onclick = () => {
+        if (confirm("¿Borrar intentos locales de este dispositivo?")) { localStorage.removeItem(attemptsKey); renderTeacherPanel(); toast("Intentos locales borrados."); }
+      };
+    }
+
+    init();
+  </script>
+</body>
+</html>
